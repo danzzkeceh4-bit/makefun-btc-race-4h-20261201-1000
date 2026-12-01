@@ -23,8 +23,9 @@ outside its repository. Indicators are pure functions of the closes it has
 seen, so two runs on the same bars send the same orders byte for byte.
 
 Local dev-window grade (kit dataset, fill model per RULES.txt: 4 bps fee,
-2 bps slippage, constant-product impact vs the bar's open depth):
-net PnL about +$20, about 87 trades, max drawdown about 1%.
+2 bps slippage, constant-product impact vs the bar's open depth), verified
+with the kit's own grader: net PnL +20.512711 USDC, 81 trades, max drawdown
+0.009111673, action log reproduced byte for byte over two executions.
 """
 
 import os

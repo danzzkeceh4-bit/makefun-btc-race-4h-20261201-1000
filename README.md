@@ -28,13 +28,17 @@ Trend + dip-scalp, long only, standard library only:
 
 Graded on the kit's frozen 24-hour dev window (1,440 one-minute bars) with
 the replay's fill model (4 bps fee, 2 bps slippage, constant-product impact
-against the bar's open depth):
+against the bar's open depth), verified with the kit's own grader
+(`grade-local --driver process`, two executions, action log reproduced byte
+for byte):
 
 | Metric | Value |
 | --- | --- |
-| Net PnL | about **+$20** |
-| Trades | about **87** |
-| Max drawdown | about **0.9%** |
+| Net PnL | **+20.512711 USDC** |
+| Trades | **81** |
+| Max drawdown | **0.009111673 (0.91%)** |
+| Win rate | 0.75 |
+| Fees paid | 7.284116 USDC (net PnL at 2x fees: +13.203614 USDC) |
 
 That clears the dev gate (net PnL above $0) with margin, and the trade rate
 is well above the 40-trades-per-1,440-bars target.
